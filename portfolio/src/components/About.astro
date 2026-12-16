@@ -1,32 +1,37 @@
 ---
 import { Image } from 'astro:assets';
-import ProfileImg from '../assets/My Image.jpg';
+import ProfileImg from '../assets/profile.jpg';
 
 const skillCategories = [
   {
-    category: "Languages & Core",
+    category: "Languages",
     icon: "ri-code-box-line",
-    items: ["Java", "JavaScript (ES6+)", "TypeScript", "Python", "C++", "Dart", "Kotlin"]
+    items: ["JavaScript", "TypeScript", "Java", "C#", "Kotlin", "Dart"]
   },
   {
-    category: "Backend & Systems",
+    category: "Backend",
     icon: "ri-server-line",
-    items: ["Spring Boot", "Node.js", "Express.js", "RESTful APIs", "Microservices Architecture"]
+    items: ["Spring Boot", "ASP.NET Core", "Node.js", "Express.js", "REST APIs", "JWT Authentication", "Microservices"]
   },
   {
     category: "Frontend & Mobile",
     icon: "ri-smartphone-line",
-    items: ["React", "Next.js (App Router)", "Flutter", "Tailwind CSS", "Astro", "Vite"]
+    items: ["React", "Next.js", "Flutter", "Tailwind CSS", "Vite"]
   },
   {
-    category: "Databases & Storage",
+    category: "Databases",
     icon: "ri-database-2-line",
-    items: ["MongoDB Atlas", "PostgreSQL", "Firebase Firestore", "Cloudinary CDN"]
+    items: ["MongoDB", "Firebase Firestore", "Cloudflare D1", "Cloudinary"]
   },
   {
-    category: "DevOps & Tooling",
+    category: "DevOps & Tools",
     icon: "ri-terminal-box-line",
-    items: ["Docker", "Kubernetes", "Git & GitHub", "Jest", "Supertest", "Artillery (Load Testing)"]
+    items: ["Docker", "Kubernetes (basics)", "Git & GitHub", "GitHub Actions", "Postman"]
+  },
+  {
+    category: "AI & Integrations",
+    icon: "ri-sparkling-line",
+    items: ["Google Gemini API", "Stripe", "Google Maps"]
   }
 ];
 ---
@@ -39,7 +44,10 @@ const skillCategories = [
           <Image 
             src={ProfileImg} 
             alt="Sahan Munasingha" 
+            width={556}
+            height={834}
             class="profile-image" 
+            loading="lazy"
           />
         </div>
       </div>
@@ -49,11 +57,11 @@ const skillCategories = [
         <h2 class="section-title">Architecting systems with modern code & engineering rigor.</h2>
         
         <p class="bio-paragraph">
-          I am a Software Engineering student at the <strong>Sri Lanka Institute of Information Technology (SLIIT)</strong>. My engineering focus centers on building resilient microservices, high-throughput APIs, and clean user interfaces that solve tangible problems.
+          I am a Software Engineering undergraduate at SLIIT (2023 to 2027), and Treasurer of the Faculty of Computing Student Community. I build practical systems for real problems in healthcare, sustainability, renewable energy and retail.
         </p>
 
         <p class="bio-paragraph">
-          Having worked across both enterprise Java ecosystems (Spring Boot, Kubernetes, Docker) and fast-paced web/mobile stacks (React, Node.js, Flutter), I prioritize scalable design patterns, decoupled architectures, and continuous performance testing.
+          I work across MERN, Spring Boot, ASP.NET Core and Flutter in team and client projects.
         </p>
 
         <div class="experience-strip">
@@ -63,7 +71,7 @@ const skillCategories = [
           </div>
           <div class="exp-item">
             <span class="exp-title">Focus</span>
-            <span class="exp-desc">Distributed Systems & Full-Stack Applications</span>
+            <span class="exp-desc">Full-Stack Web &amp; Mobile Applications</span>
           </div>
         </div>
       </div>
