@@ -1,15 +1,15 @@
 ---
 import { Image } from 'astro:assets';
 // Place your profile image in src/assets/profile.jpg (rename to avoid spaces in filenames)
-import ProfilePic from '../assets/My Image.jpg';
+import ProfilePic from '../assets/profile.jpg';
 ---
 
-<section class="hero">
+<section id="home" class="hero">
   <div class="hero-container">
     <div class="hero-content">
       <div class="badge-status">
         <span class="pulse-dot"></span>
-        <span>Available for Software Engineering Roles</span>
+        <span>Open to Software Engineering internships &amp; junior roles</span>
       </div>
 
       <h1 class="hero-title">
@@ -17,21 +17,21 @@ import ProfilePic from '../assets/My Image.jpg';
       </h1>
 
       <h2 class="hero-subtitle">
-        Software Engineer & <span class="highlight">Full-Stack Developer</span>
+        Software Engineering Undergraduate &amp; <span class="highlight">Full-Stack Developer</span>
       </h2>
 
       <p class="hero-description">
-        Specializing in scalable distributed backends, RESTful microservices, and modern web applications. Focused on engineering resilient systems with Spring Boot, Node.js, and React.
+        SLIIT Software Engineering undergraduate building full-stack web and mobile applications with the MERN stack, Spring Boot, ASP.NET Core and Flutter, from healthcare microservices to a live billing system for a real shop.
       </p>
 
       <div class="social-links">
         <a href="https://github.com/sahan200272" target="_blank" rel="noopener noreferrer" aria-label="GitHub">
           <i class="ri-github-fill"></i>
         </a>
-        <a href="https://linkedin.com/in/sahan-munasingha-26772629b/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn">
+        <a href="https://www.linkedin.com/in/sahan-munasingha-26772629b/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn">
           <i class="ri-linkedin-box-fill"></i>
         </a>
-        <a href="mailto:contact@sahanmunasingha.dev" aria-label="Email Me">
+        <a href="mailto:biz.sahan1@gmail.com" aria-label="Email Me">
           <i class="ri-mail-send-line"></i>
         </a>
       </div>
@@ -49,18 +49,18 @@ import ProfilePic from '../assets/My Image.jpg';
 
       <div class="stats-container">
         <div class="stat-card">
-          <span class="stat-number">Full-Stack</span>
-          <span class="stat-label">Web & Mobile</span>
+          <span class="stat-number">6 Projects</span>
+          <span class="stat-label">Web, Mobile &amp; Microservices</span>
         </div>
         <div class="stat-divider"></div>
         <div class="stat-card">
-          <span class="stat-number">Microservices</span>
-          <span class="stat-label">Cloud-Native Focus</span>
+          <span class="stat-number">MERN &amp; Spring Boot</span>
+          <span class="stat-label">Primary stacks</span>
         </div>
         <div class="stat-divider"></div>
         <div class="stat-card">
-          <span class="stat-number">Modern CI/CD</span>
-          <span class="stat-label">Docker & Containerized</span>
+          <span class="stat-number">Docker</span>
+          <span class="stat-label">Containers &amp; CI basics</span>
         </div>
       </div>
     </div>
@@ -72,6 +72,8 @@ import ProfilePic from '../assets/My Image.jpg';
           <Image 
             src={ProfilePic} 
             alt="Sahan Munasingha - Software Engineer" 
+            width={556}
+            height={834}
             class="profile-img"
             loading="eager"
           />
@@ -268,7 +270,7 @@ import ProfilePic from '../assets/My Image.jpg';
 
   .stat-label {
     font-size: 0.78rem;
-    color: #71717a;
+    color: #a1a1aa;
     text-transform: uppercase;
     letter-spacing: 0.04em;
   }

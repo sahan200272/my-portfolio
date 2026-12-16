@@ -1,0 +1,229 @@
+---
+const experience = [
+  {
+    role: "Software Engineer Intern",
+    organization: "Gamage Recruiters",
+    period: "Jan 2026 to Jul 2026",
+    note: null,
+    bullets: [
+      "Built real-world web applications with the MERN stack, covering frontend and backend.",
+      "Designed REST APIs and MongoDB data models to replace manual business workflows."
+    ]
+  },
+  {
+    role: "Treasurer",
+    organization: "Faculty of Computing Student Community (FCSC), SLIIT",
+    period: "2026 to 2027",
+    note: "Previously Committee Member (2025 to 2026) and Sub-Committee Member (2024 to 2025).",
+    bullets: [
+      "Manage the community's budget and financial records for student events."
+    ]
+  },
+  {
+    role: "ICT Technician Intern",
+    organization: "Sri Lanka Post, IT Division",
+    period: "Sep 2022 to Mar 2023",
+    note: null,
+    bullets: [
+      "Supported hardware, software and network issues across departments.",
+      "Assisted with LAN setup and updated databases and digital records."
+    ]
+  }
+];
+
+const education = [
+  {
+    degree: "BSc (Hons) in IT (Software Engineering)",
+    institution: "SLIIT",
+    period: "2023 to 2027"
+  },
+  {
+    degree: "NVQ Level 4 ICT Technician",
+    institution: "TVEC",
+    period: "2022 to 2023"
+  }
+];
+---
+
+<section id="experience" class="experience-section">
+  <div class="container">
+    <div class="section-header">
+      <span class="badge-tag">Experience &amp; Education</span>
+      <h2 class="title">My Journey</h2>
+    </div>
+
+    <div class="timeline">
+      {experience.map((item) => (
+        <article class="timeline-item">
+          <span class="timeline-dot"></span>
+          <div class="timeline-card">
+            <div class="timeline-meta">
+              <span class="period">{item.period}</span>
+            </div>
+            <h3>{item.role}</h3>
+            <p class="organization">{item.organization}</p>
+            {item.note && <p class="previous-role">{item.note}</p>}
+            <ul>
+              {item.bullets.map((bullet) => (
+                <li>{bullet}</li>
+              ))}
+            </ul>
+          </div>
+        </article>
+      ))}
+    </div>
+
+    <div class="education-row">
+      {education.map((item) => (
+        <article class="education-card">
+          <span class="education-period">{item.period}</span>
+          <h3>{item.degree}</h3>
+          <p>{item.institution}</p>
+        </article>
+      ))}
+    </div>
+  </div>
+</section>
+
+<style>
+  .experience-section {
+    padding: 100px 0;
+    background: #09090b;
+  }
+
+  .container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 2rem;
+  }
+
+  .section-header {
+    text-align: center;
+    margin-bottom: 4rem;
+  }
+
+  .badge-tag {
+    color: var(--accent);
+    font-size: 0.85rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    display: block;
+    margin-bottom: 0.5rem;
+  }
+
+  .title {
+    font-size: 2.6rem;
+    font-weight: 800;
+    color: #ffffff;
+  }
+
+  .timeline {
+    position: relative;
+    max-width: 900px;
+    margin: 0 auto;
+  }
+
+  .timeline::before {
+    content: "";
+    position: absolute;
+    left: 7px;
+    top: 14px;
+    bottom: 14px;
+    width: 1px;
+    background: var(--border-dark);
+  }
+
+  .timeline-item {
+    position: relative;
+    padding-left: 2.5rem;
+    margin-bottom: 1.5rem;
+  }
+
+  .timeline-dot {
+    position: absolute;
+    left: 0;
+    top: 1.75rem;
+    width: 15px;
+    height: 15px;
+    border-radius: 50%;
+    background: var(--accent);
+    box-shadow: 0 0 0 5px rgba(255, 140, 0, 0.1);
+  }
+
+  .timeline-card {
+    background: #121215;
+    border: 1px solid var(--border-dark);
+    border-radius: 16px;
+    padding: 1.75rem;
+  }
+
+  .timeline-meta {
+    margin-bottom: 0.65rem;
+  }
+
+  .period,
+  .education-period {
+    color: var(--accent);
+    font-size: 0.78rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+  }
+
+  .timeline-card h3,
+  .education-card h3 {
+    color: #ffffff;
+    font-size: 1.25rem;
+    margin-bottom: 0.35rem;
+  }
+
+  .organization,
+  .education-card p {
+    color: #d4d4d8;
+    font-weight: 600;
+  }
+
+  .previous-role {
+    color: var(--text-muted);
+    font-size: 0.88rem;
+    margin-top: 0.5rem;
+  }
+
+  .timeline-card ul {
+    margin-top: 1rem;
+    padding-left: 1.15rem;
+    color: var(--text-muted);
+  }
+
+  .timeline-card li {
+    line-height: 1.65;
+    margin-bottom: 0.35rem;
+  }
+
+  .education-row {
+    max-width: 900px;
+    margin: 2.5rem auto 0;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1.5rem;
+  }
+
+  .education-card {
+    background: #121215;
+    border: 1px solid var(--border-dark);
+    border-radius: 16px;
+    padding: 1.75rem;
+  }
+
+  .education-period {
+    display: block;
+    margin-bottom: 0.75rem;
+  }
+
+  @media (max-width: 768px) {
+    .education-row {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

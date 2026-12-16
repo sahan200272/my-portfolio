@@ -1,5 +1,6 @@
 ---
 import Navbar from '../components/Navbar.astro';
+import ProfilePic from '../assets/profile.jpg';
 
 interface Props {
   title?: string;
@@ -7,8 +8,8 @@ interface Props {
 }
 
 const { 
-  title = "Sahan Munasingha | Software Engineer", 
-  description = "Portfolio of Sahan Munasingha — Software Engineer specializing in distributed backends, microservices, and modern full-stack web applications." 
+  title = "Sahan Munasingha | Software Engineering Undergraduate & Full-Stack Developer",
+  description = "Portfolio of Sahan Munasingha, a SLIIT Software Engineering undergraduate building MERN, Spring Boot, ASP.NET Core and Flutter applications."
 } = Astro.props;
 ---
 
@@ -20,12 +21,17 @@ const {
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <meta name="generator" content={Astro.generator} />
     <meta name="description" content={description} />
+    <meta name="theme-color" content="#09090b" />
     <title>{title}</title>
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:type" content="website" />
+    <meta property="og:image" content={ProfilePic.src} />
     
     <!-- Google Font & Remix Icons -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
     <link href="https://cdn.jsdelivr.net/npm/remixicon@4.2.0/fonts/remixicon.css" rel="stylesheet" />
   </head>
   <body>
@@ -33,6 +39,9 @@ const {
     <main>
       <slot />
     </main>
+    <footer class="footer">
+      <p>&copy; 2026 Sahan Munasingha</p>
+    </footer>
   </body>
 </html>
 
@@ -60,6 +69,35 @@ const {
     color: var(--text-main);
   }
 
+  :focus-visible {
+    outline: 3px solid var(--accent);
+    outline-offset: 3px;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+      scroll-behavior: auto !important;
+    }
+  }
+
+  #home,
+  #service,
+  #about,
+  #projects,
+  #experience,
+  #contact {
+    scroll-margin-top: 90px;
+  }
+
   body {
     min-height: 100vh;
     display: flex;
@@ -69,5 +107,14 @@ const {
 
   main {
     flex: 1;
+  }
+
+  .footer {
+    border-top: 1px solid var(--border-dark);
+    background: #09090b;
+    text-align: center;
+    padding: 1.5rem 2rem;
+    color: var(--text-muted);
+    font-size: 0.88rem;
   }
 </style>

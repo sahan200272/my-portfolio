@@ -1,45 +1,75 @@
 ---
 const projects = [
   {
-    name: "PulseCare — Distributed Healthcare & Telemedicine",
-    category: "Microservices",
-    badge: "Distributed Systems & Cloud",
-    description: "An AI-enabled telemedicine and booking platform built with Spring Boot microservices, Next.js, and containerized using Docker and Kubernetes. Features WebRTC consultations and isolated Database-per-Service patterns.",
-    tech: ["Spring Boot 3", "Next.js 14", "Docker", "Kubernetes", "PostgreSQL", "WebRTC"],
-    github: "https://github.com/sahan200272/healthcare-microservices-system.git",
-    live: null, // Self-hosted orchestration
-    metrics: "Docker Compose & K8s Manifests"
+    name: "PulseCare: AI-Enabled Healthcare & Telemedicine Platform",
+    badge: "Distributed Systems",
+    status: "Team project · 4 members",
+    role: "Built the API Gateway, Auth Service (JWT, patient/doctor/admin roles) and Telemedicine Service.",
+    description: "A 9-service Spring Boot microservices platform for online healthcare, with a Next.js frontend, Stripe payments and Gemini-based symptom analysis. Docker Compose and Kubernetes manifests define the deployment.",
+    tech: ["Java","Spring Boot","Next.js","TypeScript","MongoDB","Docker","Kubernetes","Stripe","Gemini API"],
+    github: "https://github.com/sahan200272/healthcare-microservices-system",
+    live: null
   },
   {
-    name: "Greenvy — Sustainable Product Rating Platform",
-    category: "Full-Stack",
+    name: "Greenvy: Sustainable Product Rating Platform",
     badge: "AI & Sustainability (SDG 12)",
-    description: "Full-stack web application evaluating consumer product eco-scores via Google Gemini AI. Features JWT role-based access, Perspective API content moderation, and Artillery performance stress testing.",
-    tech: ["React", "Node.js", "Express", "MongoDB Atlas", "Gemini AI", "Tailwind CSS"],
-    github: "https://github.com/sahan200272/sustainable-product-rating-extension",
-    live: "https://greenvy.vercel.app",
-    metrics: "50+ Concurrent User Test"
+    status: "Live · Team project",
+    role: "Built the product and sustainability evaluation module: admin product CRUD, scoring, search and details.",
+    description: "A web platform that rates consumer products on sustainability, using Google Gemini to generate descriptions, insights and estimated scores, with JWT role-based access and Cloudinary image uploads.",
+    tech: ["React","Vite","Node.js","Express","MongoDB","Gemini API","Cloudinary","Tailwind CSS"],
+    github: "https://github.com/sahan200272/greenvy.git",
+    live: "https://greenvy.vercel.app"
   },
   {
-    name: "Breezely — Weather & Activity Assistant",
-    category: "Mobile",
-    badge: "Cross-Platform Mobile",
-    description: "Cross-platform mobile application delivering real-time forecasts, contextual clothing recommendations, and interactive radar visualizations with clean offline caching.",
-    tech: ["Flutter", "Dart", "REST API", "State Management"],
-    github: "https://github.com/sahan200272",
-    live: null,
-    metrics: "Mobile Architecture"
+    name: "Sili Sili: POS & Inventory System for a Polythene Shop",
+    badge: "Client Project",
+    status: "Live · Client project",
+    role: "Gathered requirements, built the app with AI-assisted development (Claude), tested and deployed it for a client's shop.",
+    description: "A mobile-first billing, stock and customer app with retail/wholesale pricing rules, credit book, barcode-scanner billing, thermal receipt printing, WhatsApp bill sharing, reports and CSV backups.",
+    tech: ["Next.js","TypeScript","Tailwind CSS","Drizzle ORM","Cloudflare D1","Cloudflare Workers"],
+    github: null,
+    live: "https://sili-sili.silisili-store.workers.dev"
+  },
+  {
+    name: "Smart Solar Microgrid Trading System",
+    badge: "Renewable Energy",
+    status: "Team project · 4 members",
+    role: "Built the Microgrid Node Management module and the nearby-node map search.",
+    description: "A platform for managing and trading solar microgrid energy, with an ASP.NET Core 8 backend and an Android app showing nearby nodes and available slots on Google Maps.",
+    tech: ["ASP.NET Core 8","C#","MongoDB","Kotlin","Android","Google Maps","Retrofit"],
+    github: "https://github.com/sahan200272/smart-solar-microgrid-trading-system",
+    live: null
+  },
+  {
+    name: "Helpo: Worker Support & Safety App",
+    badge: "Social Impact · Mobile",
+    status: "In development · Team project",
+    role: "Built incident reporting with media selection and Google Sign-In.",
+    description: "A cross-platform mobile app that helps informal workers report workplace incidents and access support resources.",
+    tech: ["Flutter","Dart","Firebase Auth","Cloud Firestore"],
+    github: "https://github.com/sahan200272/helpo-app",
+    live: null
+  },
+  {
+    name: "Hela Trip: Travel Companion App",
+    badge: "Commercial Project · Mobile",
+    status: "In development",
+    role: "Implemented Google Sign-In, user profiles, state management, routing and CI.",
+    description: "A cross-platform mobile app for the HelaTrip.com travel platform, currently in development, with release planned.",
+    tech: ["Flutter","Dart","Firebase Auth","Cloud Firestore","Riverpod","go_router","GitHub Actions"],
+    github: "https://github.com/sahan200272/Hela-Trip",
+    live: null
   }
 ];
 ---
 
-<section id="portfolio" class="portfolio-section">
+<section id="projects" class="portfolio-section">
   <div class="container">
     <div class="section-header">
       <span class="badge-tag">Featured Engineering</span>
       <h2 class="title">Systems & Applications I've Built</h2>
       <p class="subtitle">
-        Architectural highlights, live deployments, and open-source code repositories.
+        Real-world and team projects across web, mobile and microservices.
       </p>
     </div>
 
@@ -49,11 +79,12 @@ const projects = [
           <div class="card-content">
             <div class="meta-row">
               <span class="category-badge">{project.badge}</span>
-              <span class="metrics-pill">{project.metrics}</span>
+              <span class="status-pill">{project.status}</span>
             </div>
 
             <h3 class="project-name">{project.name}</h3>
             <p class="project-desc">{project.description}</p>
+            <p class="project-role"><strong>My role:</strong> {project.role}</p>
 
             <div class="tech-stack">
               {project.tech.map((t) => (
@@ -68,10 +99,14 @@ const projects = [
                   <span>Live App</span>
                 </a>
               )}
-              <a href={project.github} target="_blank" rel="noopener noreferrer" class="btn-github">
-                <i class="ri-github-line"></i>
-                <span>Repository</span>
-              </a>
+              {project.github ? (
+                <a href={project.github} target="_blank" rel="noopener noreferrer" class="btn-github">
+                  <i class="ri-github-line"></i>
+                  <span>Repository</span>
+                </a>
+              ) : (
+                <span class="private-repository">Private repository, available on request</span>
+              )}
             </div>
           </div>
         </div>
@@ -123,7 +158,7 @@ const projects = [
 
   .projects-list {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+    grid-template-columns: repeat(3, minmax(0, 1fr));
     gap: 2rem;
   }
 
@@ -134,8 +169,14 @@ const projects = [
     padding: 2rem;
     display: flex;
     flex-direction: column;
-    justify-content: space-between;
+    height: 100%;
     transition: transform 0.2s ease, border-color 0.2s ease;
+  }
+
+  .card-content {
+    display: flex;
+    flex-direction: column;
+    flex: 1;
   }
 
   .project-card:hover {
@@ -160,7 +201,7 @@ const projects = [
     letter-spacing: 0.05em;
   }
 
-  .metrics-pill {
+  .status-pill {
     background: #18181b;
     border: 1px solid #27272a;
     color: #a1a1aa;
@@ -181,7 +222,18 @@ const projects = [
     color: var(--text-muted);
     font-size: 0.95rem;
     line-height: 1.6;
+    margin-bottom: 0.75rem;
+  }
+
+  .project-role {
+    color: var(--text-muted);
+    font-size: 0.88rem;
+    line-height: 1.55;
     margin-bottom: 1.5rem;
+  }
+
+  .project-role strong {
+    color: #d4d4d8;
   }
 
   .tech-stack {
@@ -189,6 +241,7 @@ const projects = [
     flex-wrap: wrap;
     gap: 0.45rem;
     margin-bottom: 2rem;
+    margin-top: auto;
   }
 
   .tech-tag {
@@ -242,6 +295,23 @@ const projects = [
   .btn-github:hover {
     background: #27272a;
     border-color: #3f3f46;
+  }
+
+  .private-repository {
+    display: inline-flex;
+    align-items: center;
+    background: #18181b;
+    color: #a1a1aa;
+    border: 1px solid #27272a;
+    padding: 0.55rem 1rem;
+    border-radius: 8px;
+    font-size: 0.88rem;
+  }
+
+  @media (max-width: 1100px) {
+    .projects-list {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
   }
 
   @media (max-width: 768px) {
